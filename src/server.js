@@ -20,6 +20,10 @@ app.use(express.json());
 //   next(err);
 // });
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ success: true, message: "Server is running" });
+})
+
 app.get("/api/favorites/:userId", async (req, res) => {
     try {
         const { userId } = req.params;
