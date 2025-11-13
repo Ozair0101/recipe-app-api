@@ -5,9 +5,12 @@ import { ENV } from "./confic/env.js";
 import { db } from "./confic/db.js";
 import { favoritesTable } from "./db/schema.js";
 import { and, eq } from "drizzle-orm";
+import job from "./confic/cron.js";
 
 const app = express();
 const PORT = ENV.PORT || 8001; // Port number
+
+if(ENV.NODE_ENV === "production") job.start();
 
 // Middleware
 app.use(express.json());
